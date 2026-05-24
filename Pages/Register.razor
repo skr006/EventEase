@@ -1,0 +1,71 @@
+@page "/register"
+
+@using EventEase.Models
+@inject EventEase.Services.SessionService SessionService
+@inject EventEase.Services.AttendanceService AttendanceService
+
+<h2>Event Registration</h2>
+
+<EditForm Model="registration"
+          OnValidSubmit="HandleValidSubmit">
+
+    <DataAnnotationsValidator />
+
+    <ValidationSummary />
+
+    <div class="mb-3">
+
+        <label>Name</label>
+
+        <InputText class="form-control"
+                   @bind-Value="registration.Name" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Email</label>
+
+        <InputText class="form-control"
+                   @bind-Value="registration.Email" />
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Register
+    </button>
+
+</EditForm>
+
+@if (successMessage != "")
+{
+    <p class="success-msg">@successMessage</p>
+}
+
+<h3>Attendance Tracker</h3>
+
+<ul>
+    @foreach (var user in AttendanceService.RegisteredUsers)
+    {
+        <li>@user</li>
+    }
+</ul>
+
+@code {
+
+    private RegistrationModel registration = new();
+
+    private string successMessage = "";
+
+    private void HandleValidSubmit()
+    {
+        SessionService.IsLoggedIn = true;
+
+        SessionService.UserName = registration.Name;
+
+        AttendanceService.AddUser(registration.Name);
+
+        successMessage = "Registration Successful!";
+    }
+}
