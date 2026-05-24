@@ -1,0 +1,47 @@
+@page "/eventdetails/{id:int}"
+
+@using EventEase.Models
+@inject EventEase.Services.EventService EventService
+
+<h2>Event Details</h2>
+
+@if (selectedEvent == null)
+{
+    <p>Event not found.</p>
+}
+else
+{
+    <div class="details-box">
+
+        <h3>@selectedEvent.EventName</h3>
+
+        <p>
+            <strong>Date:</strong>
+            @selectedEvent.EventDate.ToLongDateString()
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            @selectedEvent.Location
+        </p>
+
+        <a href="/register" class="btn btn-success">
+            Register
+        </a>
+
+    </div>
+}
+
+@code {
+
+    [Parameter]
+    public int id { get; set; }
+
+    private EventModel? selectedEvent;
+
+    protected override void OnParametersSet()
+    {
+        selectedEvent = EventService.Events
+            .FirstOrDefault(e => e.Id == id);
+    }
+}
