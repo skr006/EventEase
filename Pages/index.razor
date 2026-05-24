@@ -1,0 +1,23 @@
+@page "/"
+
+@using EventEase.Models
+@using EventEase.Components
+@inject EventEase.Services.EventService EventService
+
+<h1>Upcoming Events</h1>
+
+@if (EventService.Events == null || !EventService.Events.Any())
+{
+    <p>No events available.</p>
+}
+else
+{
+    <div class="event-container">
+
+        @foreach (var item in EventService.Events)
+        {
+            <EventCard Event="item" />
+        }
+
+    </div>
+}
